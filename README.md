@@ -1,31 +1,34 @@
 # IGOR ULYCH® — Creative Developer Portfolio
 
-Premium portfolio for an independent creative developer and digital designer.
+A visual-first portfolio for an independent creative developer and digital designer.
+
+## Current phase: frontend only
+This stage focuses exclusively on the visual experience. No backend, database, authentication, API routes, or server-side integrations are required.
 
 ## Stack
 - Next.js App Router + React + TypeScript
-- Tailwind CSS 4 (design tokens and utility layer)
-- Framer Motion (planned interaction layer)
-- Supabase (PostgreSQL, Auth, Storage)
-- Vercel deployment
+- Framer Motion for transitions and interactive motion
+- Tailwind CSS 4 foundation + custom responsive CSS
+- Lucide icons
 
-## Getting started
+## Run locally
 1. Install Node.js 20.9+.
 2. Clone the repository.
 3. Run `npm install`.
-4. Copy `.env.example` to `.env.local`.
-5. Run `npm run dev` and open http://localhost:3000.
+4. Run `npm run dev`.
+5. Open http://localhost:3000.
 
-## Project direction
-The first release establishes the visual identity and responsive portfolio. The next iterations add:
-- Supabase-backed project and service content
-- Secure admin authentication and media management
-- Contact form with server-side validation and spam protection
-- Case-study pages, SEO metadata and social previews
-- Motion design, accessible interactions and performance optimization
+## Visual direction
+- Dark graphite canvas with acid-lime highlights
+- Oversized editorial typography
+- Abstract CSS artwork and project cover compositions
+- Animated hero, scroll reveals, hover details and project filters
+- Responsive navigation and reduced-motion support
 
-## Environment
-Never commit real Supabase keys or secrets. The service-role key must remain server-side only.
+## Planned frontend refinements
+- Individual case-study pages
+- Real project screenshots and custom visual assets
+- More detailed interaction design and page transitions
+- Accessibility, SEO and performance pass
 
-## License
-Private portfolio project. All rights reserved.
+Backend features are intentionally out of scope until the visual design is approved.
