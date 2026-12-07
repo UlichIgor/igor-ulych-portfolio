@@ -93,9 +93,10 @@ export default function Home() {
               <motion.span
                 className={isSymbol ? "ticker-char ticker-star" : "ticker-char"}
                 key={`${copyIndex}-${charIndex}`}
-                initial={reducedMotion ? false : { opacity: 0, x: sequenceIndex % 2 === 0 ? -52 : 52, y: sequenceIndex % 3 === 0 ? -34 : 34, rotate: sequenceIndex % 2 === 0 ? -28 : 28, scale: .65, filter: "blur(7px)" }}
-                animate={{ opacity: 1, x: 0, y: 0, rotate: 0, scale: 1, filter: "blur(0px)" }}
-                transition={{ duration: reducedMotion ? 0 : .72, delay: reducedMotion ? 0 : Math.min(sequenceIndex * .012, 1.5), ease: [0.22, 1, 0.36, 1] }}
+                initial={reducedMotion ? false : { opacity: 0, x: sequenceIndex % 2 === 0 ? -84 : 84, y: sequenceIndex % 3 === 0 ? -48 : 48, rotate: sequenceIndex % 2 === 0 ? -42 : 42, scale: .45, filter: "blur(10px)" }}
+                whileInView={{ opacity: 1, x: 0, y: 0, rotate: 0, scale: 1, filter: "blur(0px)" }}
+                viewport={{ once: true, amount: .45 }}
+                transition={reducedMotion ? { duration: 0 } : { type: "spring", stiffness: 155, damping: 17, mass: .72, delay: charIndex * .018 + copyIndex * .16 }}
               >{character === " " ? "\u00a0" : character}</motion.span>
             );
           })}</span>
@@ -103,13 +104,13 @@ export default function Home() {
       </div>
 
       <section className="work-section section wrap" id="work">
-        <div className="section-top"><span className="eyebrow">01 / SELECTED WORK</span><span className="section-note">A FEW THINGS MADE WITH PURPOSE</span></div>
-        <div className="section-heading"><h2>Вибрані<br /><em>проєкти.</em></h2><p>Кожен проєкт — окрема історія. Різні завдання, спільний підхід: увага до деталей і безкомпромісна якість.</p></div>
-        <div className="project-toolbar"><span>ПОКАЗАТИ:</span><div className="filter-list">{filters.map((item) => <button key={item.value} className={filter === item.value ? "filter-button active" : "filter-button"} aria-pressed={filter === item.value} onClick={() => setFilter(item.value)}>{item.label}</button>)}</div><span className="project-count">0{visibleProjects.length} / 03</span></div>
+        <Reveal><div className="section-top"><span className="eyebrow">01 / SELECTED WORK</span><span className="section-note">A FEW THINGS MADE WITH PURPOSE</span></div></Reveal>
+        <Reveal delay={.08}><div className="section-heading"><h2>Вибрані<br /><em>проєкти.</em></h2><p>Кожен проєкт — окрема історія. Різні завдання, спільний підхід: увага до деталей і безкомпромісна якість.</p></div></Reveal>
+        <Reveal delay={.14}><div className="project-toolbar"><span>ПОКАЗАТИ:</span><div className="filter-list">{filters.map((item) => <button key={item.value} className={filter === item.value ? "filter-button active" : "filter-button"} aria-pressed={filter === item.value} onClick={() => setFilter(item.value)}>{item.label}</button>)}</div><span className="project-count">0{visibleProjects.length} / 03</span></div></Reveal>
         <motion.div className="project-list" layout>
           <AnimatePresence mode="popLayout">
             {visibleProjects.map((project, index) => (
-              <motion.article className={index === 0 && filter === "all" ? "project-card project-featured" : "project-card"} key={project.id} layout initial={{ opacity: 0, y: 35 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 20 }} transition={{ duration: .45, ease: [0.22, 1, .36, 1] }}>
+              <motion.article className={index === 0 && filter === "all" ? "project-card project-featured" : "project-card"} key={project.id} layout initial={{ opacity: 0, y: 44 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: .12 }} exit={{ opacity: 0, y: 20 }} transition={{ duration: reducedMotion ? 0 : .68, delay: reducedMotion ? 0 : index * .12, ease: [0.22, 1, .36, 1] }}>
                 <Link className={`project-visual ${project.tone} project-visual-photo`} href={project.href} aria-label={`Відкрити кейс ${project.name}`}>
                   <Image src={project.image} alt={project.alt} fill unoptimized sizes="(max-width: 650px) 100vw, (max-width: 900px) 90vw, 60vw" className="project-photo" />
                   <span className="project-photo-shade" aria-hidden="true" />
@@ -135,16 +136,16 @@ export default function Home() {
       </section>
 
       <section className="services-section section wrap" id="services">
-        <div className="section-top"><span className="eyebrow">03 / WHAT I DO</span><span className="section-note">FROM CONCEPT TO REALITY</span></div>
-        <div className="section-heading"><h2>Можу бути<br /><em>корисним.</em></h2><p>Залучаю потрібні інструменти та технології під конкретну задачу — без зайвої складності.</p></div>
-        <div className="service-list">{services.map(({ no, title, desc, icon: Icon }) => <motion.div className="service-row" key={no} whileHover={{ x: 8, backgroundColor: "rgba(199,243,107,.035)" }} transition={{ duration: .25 }}><span>{no}</span><div className="service-icon"><Icon size={20} /></div><h3>{title}</h3><p>{desc}</p><ArrowUpRight size={19} /></motion.div>)}</div>
+        <Reveal><div className="section-top"><span className="eyebrow">03 / WHAT I DO</span><span className="section-note">FROM CONCEPT TO REALITY</span></div></Reveal>
+        <Reveal delay={.08}><div className="section-heading"><h2>Можу бути<br /><em>корисним.</em></h2><p>Залучаю потрібні інструменти та технології під конкретну задачу — без зайвої складності.</p></div></Reveal>
+        <div className="service-list">{services.map(({ no, title, desc, icon: Icon }, index) => <motion.div className="service-row" key={no} initial={reducedMotion ? false : { opacity: 0, y: 36 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: .25 }} transition={{ duration: reducedMotion ? 0 : .68, delay: reducedMotion ? 0 : index * .1, ease: [0.22, 1, .36, 1] }} whileHover={{ x: 8, backgroundColor: "rgba(199,243,107,.035)" }}><span>{no}</span><div className="service-icon"><Icon size={20} /></div><h3>{title}</h3><p>{desc}</p><ArrowUpRight size={19} /></motion.div>)}</div>
       </section>
 
-      <section className="toolkit-section"><div className="wrap toolkit-inner"><div><span className="eyebrow">04 / MY TOOLKIT</span><h2>Інструменти<br /><em>для ідей.</em></h2></div><div className="toolkit-copy"><p>Технології — це матеріал. Головне — те, що ми з нього створюємо.</p><div className="stack-grid">{stack.map((item, i) => <motion.span key={item} initial={{ opacity: 0, y: 14 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * .06 }}>{item}</motion.span>)}</div></div></div></section>
+      <section className="toolkit-section"><div className="wrap toolkit-inner"><Reveal><div><span className="eyebrow">04 / MY TOOLKIT</span><h2>Інструменти<br /><em>для ідей.</em></h2></div></Reveal><Reveal delay={.1}><div className="toolkit-copy"><p>Технології — це матеріал. Головне — те, що ми з нього створюємо.</p><div className="stack-grid">{stack.map((item, i) => <motion.span key={item} initial={reducedMotion ? false : { opacity: 0, y: 22 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: reducedMotion ? 0 : .55, delay: reducedMotion ? 0 : i * .07 }}>{item}</motion.span>)}</div></div></Reveal></div></section>
 
-      <section className="contact-section" id="contact"><div className="wrap contact-inner"><span className="eyebrow">05 / HAVE A GOOD ONE IN MIND?</span><h2>Створімо щось<br /><em>особливе.</em></h2><a className="contact-button" href="mailto:ulichigor55@gmail.com">Написати мені <ArrowUpRight size={20} /></a><p>Відкритий до цікавих проєктів та співпраці.</p><div className="contact-orbit">LET&apos;S MAKE IT MATTER <Sparkles size={17} /></div></div></section>
+      <section className="contact-section" id="contact"><div className="wrap contact-inner"><Reveal><span className="eyebrow">05 / HAVE A GOOD ONE IN MIND?</span></Reveal><Reveal delay={.08}><h2>Створімо щось<br /><em>особливе.</em></h2></Reveal><Reveal delay={.16}><a className="contact-button" href="mailto:ulichigor55@gmail.com">Написати мені <ArrowUpRight size={20} /></a></Reveal><Reveal delay={.22}><p>Відкритий до цікавих проєктів та співпраці.</p></Reveal><Reveal delay={.28}><div className="contact-orbit">LET&apos;S MAKE IT MATTER <Sparkles size={17} /></div></Reveal></div></section>
 
-      <footer className="site-footer wrap"><Link className="wordmark" href="/">IGOR ULYCH<span>®</span></Link><span>© 2026 · INDEPENDENT BY DESIGN</span><div><a href="mailto:ulichigor55@gmail.com">EMAIL <ArrowUpRight size={12} /></a><a href="https://github.com/UlichIgor" target="_blank" rel="noreferrer"><Github size={13} /> GITHUB</a><a href="https://www.instagram.com/" target="_blank" rel="noreferrer"><Instagram size={13} /> INSTAGRAM</a><a href="https://www.figma.com/" target="_blank" rel="noreferrer"><Figma size={13} /> FIGMA</a><a href="https://dribbble.com/" target="_blank" rel="noreferrer"><Dribbble size={13} /> DRIBBBLE</a></div></footer>
+      <footer className="site-footer wrap"><Reveal><Link className="wordmark" href="/">IGOR ULYCH<span>®</span></Link></Reveal><Reveal delay={.08}><span>© 2026 · INDEPENDENT BY DESIGN</span></Reveal><Reveal delay={.14}><div><a href="mailto:ulichigor55@gmail.com">EMAIL <ArrowUpRight size={12} /></a><a href="https://github.com/UlichIgor" target="_blank" rel="noreferrer"><Github size={13} /> GITHUB</a><a href="https://www.instagram.com/" target="_blank" rel="noreferrer"><Instagram size={13} /> INSTAGRAM</a><a href="https://www.figma.com/" target="_blank" rel="noreferrer"><Figma size={13} /> FIGMA</a><a href="https://dribbble.com/" target="_blank" rel="noreferrer"><Dribbble size={13} /> DRIBBBLE</a></div></Reveal></footer>
     </main>
   );
 }
