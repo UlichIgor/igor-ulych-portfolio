@@ -2,6 +2,7 @@
 
 import { useMemo, useState, type ReactNode } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import {
   ArrowDown, ArrowDownRight, ArrowUpRight, Asterisk, Code2,
@@ -10,9 +11,9 @@ import {
 } from "lucide-react";
 
 const projects = [
-  { id: "01", name: "Feast Sushi", type: "E-commerce experience", year: "2026", category: "commerce", tone: "sushi", tag: "FOOD / DIGITAL BRAND", description: "Яскравий цифровий простір для бренду доставки японської кухні.", mark: "FEAST", symbol: "鮨" },
-  { id: "02", name: "BARBERIA · YARO", type: "Brand & booking", year: "2026", category: "branding", tone: "barber", tag: "IDENTITY / BOOKING", description: "Преміальний онлайн-досвід для барбершопу з характером.", mark: "YARO", symbol: "Y." },
-  { id: "03", name: "Kitchen Shop", type: "E-commerce platform", year: "2026", category: "commerce", tone: "kitchen", tag: "RETAIL / WEB DESIGN", description: "Каталог товарів, де функціональність зустрічається з естетикою.", mark: "KITCHEN", symbol: "K." },
+  { id: "01", name: "Feast Sushi", type: "E-commerce experience", year: "2026", category: "commerce", tone: "sushi", tag: "FOOD / DIGITAL BRAND", description: "Цифровий досвід доставки японської кухні з каталогом страв та зручним шляхом до замовлення.", mark: "FEAST", symbol: "鮨", href: "/projects/feast-sushi", image: "https://raw.githubusercontent.com/UlichIgor/delivery/main/public/images/poster1.webp", alt: "Фірмовий візуал Feast Sushi" },
+  { id: "02", name: "BARBERIA · YARO", type: "Brand & booking", year: "2026", category: "branding", tone: "barber", tag: "IDENTITY / BOOKING", description: "Цифрова присутність барбершопу: портфоліо робіт, послуги та онлайн-запис.", mark: "YARO", symbol: "Y.", href: "/projects/barberia-yaro", image: "https://raw.githubusercontent.com/UlichIgor/BARBERIA/main/public/images/barber-hero.jpg", alt: "Головний візуал BARBERIA YARO" },
+  { id: "03", name: "Kitchen Shop", type: "E-commerce platform", year: "2026", category: "commerce", tone: "kitchen", tag: "RETAIL / WEB DESIGN", description: "Демонстраційний магазин товарів для дому з категоріями та картками товарів.", mark: "KITCHEN", symbol: "K.", href: "/projects/kitchen-shop", image: "https://raw.githubusercontent.com/UlichIgor/kitchen-shop/main/public/img/hero-bg.jpg", alt: "Візуал магазину Kitchen Shop" },
 ];
 
 const filters = [{ label: "Усі", value: "all" }, { label: "E-commerce", value: "commerce" }, { label: "Branding", value: "branding" }];
@@ -93,13 +94,15 @@ export default function Home() {
           <AnimatePresence mode="popLayout">
             {visibleProjects.map((project, index) => (
               <motion.article className={index === 0 && filter === "all" ? "project-card project-featured" : "project-card"} key={project.id} layout initial={{ opacity: 0, y: 35 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 20 }} transition={{ duration: .45, ease: [0.22, 1, .36, 1] }}>
-                <div className={`project-visual ${project.tone}`}>
+                <Link className={`project-visual ${project.tone} project-visual-photo`} href={project.href} aria-label={`Відкрити кейс ${project.name}`}>
+                  <Image src={project.image} alt={project.alt} fill unoptimized sizes="(max-width: 650px) 100vw, (max-width: 900px) 90vw, 60vw" className="project-photo" />
+                  <span className="project-photo-shade" aria-hidden="true" />
                   <div className="visual-grid" />
                   <span className="project-visual-label">{project.tag}</span>
                   <div className="project-visual-center"><span className="project-symbol">{project.symbol}</span><span className="project-wordmark">{project.mark}</span></div>
                   <span className="project-visual-bottom">VIEW CASE STUDY <span><ArrowUpRight size={17} /></span></span>
                   <span className="visual-index">PROJECT / {project.id}</span>
-                </div>
+                </Link>
                 <div className="project-meta"><span>{project.id} / {project.type.toUpperCase()}</span><span>{project.year}</span></div>
                 <div className="project-title"><h3><Link href={`/projects/${project.id === "01" ? "feast-sushi" : project.id === "02" ? "barberia-yaro" : "kitchen-shop"}`}>{project.name}</Link></h3><p>{project.description}</p><span className="project-arrow"><MoveUpRight size={20} /></span></div>
               </motion.article>
