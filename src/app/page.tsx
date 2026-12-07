@@ -80,7 +80,7 @@ export default function Home() {
       <section className="work-section section wrap" id="work">
         <div className="section-top"><span className="eyebrow">01 / SELECTED WORK</span><span className="section-note">A FEW THINGS MADE WITH PURPOSE</span></div>
         <div className="section-heading"><h2>Вибрані<br /><em>проєкти.</em></h2><p>Кожен проєкт — окрема історія. Різні завдання, спільний підхід: увага до деталей і безкомпромісна якість.</p></div>
-        <div className="project-toolbar"><span>ПОКАЗАТИ:</span><div className="filter-list">{filters.map((item) => <button key={item.value} className={filter === item.value ? "filter-button active" : "filter-button"} onClick={() => setFilter(item.value)}>{item.label}</button>)}</div><span className="project-count">0{visibleProjects.length} / 03</span></div>
+        <div className="project-toolbar"><span>ПОКАЗАТИ:</span><div className="filter-list">{filters.map((item) => <button key={item.value} className={filter === item.value ? "filter-button active" : "filter-button"} aria-pressed={filter === item.value} onClick={() => setFilter(item.value)}>{item.label}</button>)}</div><span className="project-count">0{visibleProjects.length} / 03</span></div>
         <motion.div className="project-list" layout>
           <AnimatePresence mode="popLayout">
             {visibleProjects.map((project, index) => (
