@@ -44,11 +44,11 @@ export default function Home() {
       <header className="site-header wrap">
         <Link className="wordmark" href="/" aria-label="IGOR ULYCH home">IGOR ULYCH<span>®</span></Link>
         <nav className={menuOpen ? "main-nav is-open" : "main-nav"} aria-label="Головна навігація">
-          <a href="#work" onClick={() => setMenuOpen(false)}>Проєкти <span>01</span></a>
-          <a href="#about" onClick={() => setMenuOpen(false)}>Про мене <span>02</span></a>
-          <a href="#services" onClick={() => setMenuOpen(false)}>Послуги <span>03</span></a>
+          <Link href="/projects" onClick={() => setMenuOpen(false)}>Проєкти <span>01</span></Link>
+          <Link href="/about" onClick={() => setMenuOpen(false)}>Про мене <span>02</span></Link>
+          <Link href="/services" onClick={() => setMenuOpen(false)}>Послуги <span>03</span></Link>
         </nav>
-        <a className="header-cta" href="#contact">Обговорити проєкт <ArrowUpRight size={15} /></a>
+        <Link className="header-cta" href="/contact">Обговорити проєкт <ArrowUpRight size={15} /></Link>
         <button className="menu-toggle" aria-label={menuOpen ? "Закрити меню" : "Відкрити меню"} onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X /> : <span><i /><i /></span>}</button>
       </header>
 
@@ -101,7 +101,7 @@ export default function Home() {
                   <span className="visual-index">PROJECT / {project.id}</span>
                 </div>
                 <div className="project-meta"><span>{project.id} / {project.type.toUpperCase()}</span><span>{project.year}</span></div>
-                <div className="project-title"><h3>{project.name}</h3><p>{project.description}</p><span className="project-arrow"><MoveUpRight size={20} /></span></div>
+                <div className="project-title"><h3><Link href={`/projects/${project.id === "01" ? "feast-sushi" : project.id === "02" ? "barberia-yaro" : "kitchen-shop"}`}>{project.name}</Link></h3><p>{project.description}</p><span className="project-arrow"><MoveUpRight size={20} /></span></div>
               </motion.article>
             ))}
           </AnimatePresence>
