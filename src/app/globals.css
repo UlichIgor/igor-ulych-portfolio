@@ -188,3 +188,16 @@
 .case-gallery-grid figure:hover img{transform:scale(1.035)}
 .case-gallery-grid figcaption{font:9px var(--mono);letter-spacing:.8px;color:var(--muted);padding-top:12px;text-transform:uppercase}
 @media(max-width:700px){.case-cover-photo{min-height:280px}.case-gallery{padding:65px 0}.case-gallery-grid{grid-template-columns:1fr;gap:22px}.case-external-links{margin-bottom:48px}.case-gallery-heading{display:block}.case-gallery-heading h2{margin-top:18px}}
+
+
+/* Homepage — real imagery in selected work */
+.project-visual-photo{display:grid;color:#fff;text-decoration:none;isolation:isolate;cursor:pointer}
+.project-visual-photo .project-photo{z-index:-2;object-fit:cover;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.project-visual-photo::after{z-index:-1;background:linear-gradient(110deg,rgba(8,10,8,.48),rgba(8,10,8,.08) 68%),linear-gradient(0deg,rgba(8,10,8,.5),transparent 58%)}
+.project-photo-shade{position:absolute;inset:0;z-index:0;background:linear-gradient(135deg,rgba(10,12,9,.16),transparent 55%);pointer-events:none}
+.project-visual-photo .visual-grid{z-index:1;pointer-events:none}
+.project-visual-photo .project-visual-center{z-index:2;text-shadow:0 3px 25px rgba(0,0,0,.35)}
+.project-visual-photo .project-visual-label,.project-visual-photo .project-visual-bottom,.project-visual-photo .visual-index{z-index:3}
+.project-visual-photo:hover .project-photo{transform:scale(1.045)}
+.project-visual-photo:focus-visible{outline:2px solid var(--lime);outline-offset:5px}
+@media(max-width:650px){.project-visual-photo .project-photo{object-position:center}.project-visual-photo .project-visual-label,.project-visual-photo .visual-index{font-size:7px}}
