@@ -52,24 +52,32 @@ export default function Home() {
         <button className="menu-toggle" aria-label={menuOpen ? "Закрити меню" : "Відкрити меню"} onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X /> : <span><i /><i /></span>}</button>
       </header>
 
-      <section className="hero wrap">
+      <section className="hero hero-experiment wrap">
         <div className="hero-kicker"><span className="status-dot" /> INDEPENDENT CREATIVE DEVELOPER <span className="kicker-year">UKRAINE · 2026</span></div>
-        <motion.div className="hero-copy" initial="hidden" animate="show" variants={{ hidden: {}, show: { transition: { staggerChildren: 0.13, delayChildren: 0.12 } } }}>
-          <motion.p className="hero-pretitle" variants={{ hidden: { opacity: 0, y: 16 }, show: { opacity: 1, y: 0, transition: { duration: .6 } } }}>DIGITAL DESIGNER / DEVELOPER</motion.p>
-          <motion.h1 variants={{ hidden: { opacity: 0, y: 48 }, show: { opacity: 1, y: 0, transition: { duration: .9, ease: [0.22, 1, .36, 1] } } }}>Ідеї, що<br /><span className="outline">мають</span> <span className="lime">характер.</span></motion.h1>
-          <motion.div className="hero-bottom" variants={{ hidden: { opacity: 0, y: 20 }, show: { opacity: 1, y: 0, transition: { duration: .7 } } }}>
-            <p className="hero-description">Створюю цифрові продукти на перетині <strong>дизайну, технологій та емоцій.</strong> Від першого ескізу до останнього рядка коду.</p>
-            <a href="#work" className="round-link" aria-label="Переглянути проєкти"><ArrowDownRight size={25} /></a>
-            <div className="hero-side-note">DESIGN WITH CHARACTER<br />CODE WITH PURPOSE<span>✳</span></div>
+        <div className="hero-experiment-grid">
+          <motion.div className="hero-copy" initial="hidden" animate="show" variants={{ hidden: {}, show: { transition: { staggerChildren: 0.12, delayChildren: 0.12 } } }}>
+            <motion.p className="hero-pretitle" variants={{ hidden: { opacity: 0, y: 16 }, show: { opacity: 1, y: 0, transition: { duration: .6 } } }}>DIGITAL DESIGNER / DEVELOPER</motion.p>
+            <motion.h1 className="hero-manifesto" variants={{ hidden: { opacity: 0, y: 38 }, show: { opacity: 1, y: 0, transition: { duration: .85, ease: [0.22, 1, .36, 1] } } }}>
+              <span>I DESIGN<span className="manifesto-dot">.</span></span>
+              <span className="manifesto-outline">I CODE<span className="manifesto-dot">.</span></span>
+              <span>I <em>CREATE.</em></span>
+            </motion.h1>
+            <motion.div className="hero-bottom" variants={{ hidden: { opacity: 0, y: 20 }, show: { opacity: 1, y: 0, transition: { duration: .7 } } }}>
+              <p className="hero-description">Перетворюю сміливі ідеї на цифрові продукти — поєднуючи <strong>візуальну виразність, технології та увагу до деталей.</strong></p>
+              <a href="#work" className="round-link" aria-label="Переглянути проєкти"><ArrowDownRight size={25} /></a>
+            </motion.div>
           </motion.div>
-        </motion.div>
-        <motion.div className="hero-art" aria-label="Абстрактна тривимірна композиція" animate={{ y: [0, -13, 0], rotate: [0, 2, 0] }} transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}>
-          <div className="art-orbit orbit-one" /><div className="art-orbit orbit-two" />
-          <div className="art-disc"><span>U</span></div>
-          <div className="art-cross">✳</div><div className="art-index">CREATIVE<br />DEPT. / 001</div>
-          <div className="art-caption">DIGITAL WORLDS<br />BUILT WITH INTENTION</div>
-        </motion.div>
-        <div className="hero-foot"><span>SCROLL TO EXPLORE <ArrowDown size={11} /></span><span>AVAILABLE FOR SELECT PROJECTS <i /></span></div>
+          <motion.div className="hero-art hero-art-interactive" aria-hidden="true" animate={{ y: [0, -12, 0], rotate: [0, 1.5, 0] }} transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}>
+            <div className="hero-art-grid" />
+            <div className="art-orbit orbit-one" /><div className="art-orbit orbit-two" /><div className="art-orbit orbit-three" />
+            <div className="art-core"><span>U</span><i /></div>
+            <div className="art-satellite satellite-one" /><div className="art-satellite satellite-two" />
+            <span className="art-cross">✳</span>
+            <span className="art-index">INTERACTIVE<br />OBJECT / 001</span>
+            <span className="art-caption">FORM FOLLOWS<br />IMAGINATION</span>
+          </motion.div>
+        </div>
+        <div className="hero-underbar"><span>DESIGN × CODE × EXPERIENCE</span><span className="hero-scroll">SCROLL TO EXPLORE <ArrowDown size={12} /></span><span>AVAILABLE FOR SELECT PROJECTS <i /></span></div>
         <div className="hero-vertical">INDEPENDENT BY DESIGN — EST. 2026</div>
       </section>
 
