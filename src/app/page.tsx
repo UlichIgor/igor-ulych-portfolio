@@ -44,11 +44,11 @@ export default function Home() {
       <header className="site-header wrap">
         <Link className="wordmark" href="/" aria-label="IGOR ULYCH home">IGOR ULYCH<span>®</span></Link>
         <nav className={menuOpen ? "main-nav is-open" : "main-nav"} aria-label="Головна навігація">
-          <a href="#work" onClick={() => setMenuOpen(false)}>Проєкти <span>01</span></a>
-          <a href="#about" onClick={() => setMenuOpen(false)}>Про мене <span>02</span></a>
-          <a href="#services" onClick={() => setMenuOpen(false)}>Послуги <span>03</span></a>
+          <Link href="/projects" onClick={() => setMenuOpen(false)}>Проєкти <span>01</span></Link>
+          <Link href="/about" onClick={() => setMenuOpen(false)}>Про мене <span>02</span></Link>
+          <Link href="/services" onClick={() => setMenuOpen(false)}>Послуги <span>03</span></Link>
         </nav>
-        <a className="header-cta" href="#contact">Обговорити проєкт <ArrowUpRight size={15} /></a>
+        <Link className="header-cta" href="/contact">Обговорити проєкт <ArrowUpRight size={15} /></Link>
         <button className="menu-toggle" aria-label={menuOpen ? "Закрити меню" : "Відкрити меню"} onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X /> : <span><i /><i /></span>}</button>
       </header>
 
@@ -101,7 +101,7 @@ export default function Home() {
                   <span className="visual-index">PROJECT / {project.id}</span>
                 </div>
                 <div className="project-meta"><span>{project.id} / {project.type.toUpperCase()}</span><span>{project.year}</span></div>
-                <div className="project-title"><h3>{project.name}</h3><p>{project.description}</p><span className="project-arrow"><MoveUpRight size={20} /></span></div>
+                <div className="project-title"><h3><Link href={`/projects/${project.id === "01" ? "feast-sushi" : project.id === "02" ? "barberia-yaro" : "kitchen-shop"}`}>{project.name}</Link></h3><p>{project.description}</p><span className="project-arrow"><MoveUpRight size={20} /></span></div>
               </motion.article>
             ))}
           </AnimatePresence>
@@ -123,7 +123,7 @@ export default function Home() {
 
       <section className="toolkit-section"><div className="wrap toolkit-inner"><div><span className="eyebrow">04 / MY TOOLKIT</span><h2>Інструменти<br /><em>для ідей.</em></h2></div><div className="toolkit-copy"><p>Технології — це матеріал. Головне — те, що ми з нього створюємо.</p><div className="stack-grid">{stack.map((item, i) => <motion.span key={item} initial={{ opacity: 0, y: 14 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * .06 }}>{item}</motion.span>)}</div></div></div></section>
 
-      <section className="contact-section" id="contact"><div className="wrap contact-inner"><span className="eyebrow">05 / HAVE A GOOD ONE IN MIND?</span><h2>Створімо щось<br /><em>особливе.</em></h2><a className="contact-button" href="mailto:ulichigor55@gmail.com">Написати мені <ArrowUpRight size={20} /></a><p>Відкритий до цікавих проєктів та співпраці.</p><div className="contact-orbit">LET'S MAKE IT MATTER <Sparkles size={17} /></div></div></section>
+      <section className="contact-section" id="contact"><div className="wrap contact-inner"><span className="eyebrow">05 / HAVE A GOOD ONE IN MIND?</span><h2>Створімо щось<br /><em>особливе.</em></h2><a className="contact-button" href="mailto:ulichigor55@gmail.com">Написати мені <ArrowUpRight size={20} /></a><p>Відкритий до цікавих проєктів та співпраці.</p><div className="contact-orbit">LET&apos;S MAKE IT MATTER <Sparkles size={17} /></div></div></section>
 
       <footer className="site-footer wrap"><Link className="wordmark" href="/">IGOR ULYCH<span>®</span></Link><span>© 2026 · INDEPENDENT BY DESIGN</span><div><a href="mailto:ulichigor55@gmail.com">EMAIL <ArrowUpRight size={12} /></a><a href="https://github.com/UlichIgor" target="_blank" rel="noreferrer"><Github size={13} /> GITHUB</a><a href="https://www.instagram.com/" target="_blank" rel="noreferrer"><Instagram size={13} /> INSTAGRAM</a><a href="https://www.figma.com/" target="_blank" rel="noreferrer"><Figma size={13} /> FIGMA</a><a href="https://dribbble.com/" target="_blank" rel="noreferrer"><Dribbble size={13} /> DRIBBBLE</a></div></footer>
     </main>

@@ -27,5 +27,11 @@ jobs:
       - name: Install dependencies
         run: npm install
 
+      - name: Check code style
+        run: npm run lint
+
+      - name: Check TypeScript types
+        run: npm run typecheck
+
       - name: Build static site
         run: npm run build
