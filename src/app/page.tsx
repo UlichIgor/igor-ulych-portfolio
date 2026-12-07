@@ -93,9 +93,10 @@ export default function Home() {
               <motion.span
                 className={isSymbol ? "ticker-char ticker-star" : "ticker-char"}
                 key={`${copyIndex}-${charIndex}`}
-                initial={reducedMotion ? false : { opacity: 0, x: sequenceIndex % 2 === 0 ? -52 : 52, y: sequenceIndex % 3 === 0 ? -34 : 34, rotate: sequenceIndex % 2 === 0 ? -28 : 28, scale: .65, filter: "blur(7px)" }}
-                animate={{ opacity: 1, x: 0, y: 0, rotate: 0, scale: 1, filter: "blur(0px)" }}
-                transition={{ duration: reducedMotion ? 0 : .72, delay: reducedMotion ? 0 : Math.min(sequenceIndex * .012, 1.5), ease: [0.22, 1, 0.36, 1] }}
+                initial={reducedMotion ? false : { opacity: 0, x: sequenceIndex % 2 === 0 ? -84 : 84, y: sequenceIndex % 3 === 0 ? -48 : 48, rotate: sequenceIndex % 2 === 0 ? -42 : 42, scale: .45, filter: "blur(10px)" }}
+                whileInView={{ opacity: 1, x: 0, y: 0, rotate: 0, scale: 1, filter: "blur(0px)" }}
+                viewport={{ once: true, amount: .45 }}
+                transition={reducedMotion ? { duration: 0 } : { type: "spring", stiffness: 155, damping: 17, mass: .72, delay: charIndex * .018 + copyIndex * .16 }}
               >{character === " " ? "\u00a0" : character}</motion.span>
             );
           })}</span>
