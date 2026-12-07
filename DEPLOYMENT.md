@@ -20,11 +20,11 @@ No environment variables are currently required.
 Run:
 
 ```bash
-npm ci
+npm install
 npm run build
 ```
 
-Next.js should generate the static website in `out/`. Preview the generated files with a static server before publishing.
+The repository currently does not include a `package-lock.json`, so use `npm install` rather than `npm ci`. Next.js should generate the static website in `out/`. Preview the generated files with a static server before publishing.
 
 ## Current scope
 
