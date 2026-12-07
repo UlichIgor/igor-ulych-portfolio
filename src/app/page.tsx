@@ -1,82 +1,123 @@
+"use client";
+
+import { useMemo, useState } from "react";
 import Link from "next/link";
-import { ArrowDownRight, ArrowUpRight, Asterisk, MoveUpRight } from "lucide-react";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import {
+  ArrowDown, ArrowDownRight, ArrowUpRight, Asterisk, Code2,
+  Dribbble, Figma, Github, Instagram, Layers3, MoveUpRight,
+  Palette, Sparkles, WandSparkles, X,
+} from "lucide-react";
 
 const projects = [
-  { number: "01", type: "E-COMMERCE / DIGITAL EXPERIENCE", name: "Feast Sushi", detail: "A digital home for a modern food brand.", year: "2026", color: "sushi" },
-  { number: "02", type: "BRAND / BOOKING PLATFORM", name: "BARBERIA · YARO", detail: "A refined booking experience for a barbershop.", year: "2026", color: "barber" },
-  { number: "03", type: "E-COMMERCE / WEB DEVELOPMENT", name: "Kitchen Shop", detail: "Product storytelling meets useful commerce.", year: "2026", color: "kitchen" },
+  { id: "01", name: "Feast Sushi", type: "E-commerce experience", year: "2026", category: "commerce", tone: "sushi", tag: "FOOD / DIGITAL BRAND", description: "Яскравий цифровий простір для бренду доставки японської кухні.", mark: "FEAST", symbol: "鮨" },
+  { id: "02", name: "BARBERIA · YARO", type: "Brand & booking", year: "2026", category: "branding", tone: "barber", tag: "IDENTITY / BOOKING", description: "Преміальний онлайн-досвід для барбершопу з характером.", mark: "YARO", symbol: "Y." },
+  { id: "03", name: "Kitchen Shop", type: "E-commerce platform", year: "2026", category: "commerce", tone: "kitchen", tag: "RETAIL / WEB DESIGN", description: "Каталог товарів, де функціональність зустрічається з естетикою.", mark: "KITCHEN", symbol: "K." },
 ];
 
+const filters = [{ label: "Усі", value: "all" }, { label: "E-commerce", value: "commerce" }, { label: "Branding", value: "branding" }];
 const services = [
-  ["01", "Digital design", "Visual identity, art direction, UI/UX"],
-  ["02", "Web development", "Fast, responsive and accessible websites"],
-  ["03", "Creative development", "Motion, interaction and immersive details"],
-  ["04", "Full-stack solutions", "Dashboards, APIs and database-powered apps"],
+  { no: "01", title: "Digital design", desc: "Візуальна концепція, UI/UX, артдирекшн та дизайн-системи.", icon: Palette },
+  { no: "02", title: "Web development", desc: "Швидкі, адаптивні та доступні вебсайти й цифрові продукти.", icon: Code2 },
+  { no: "03", title: "Creative development", desc: "Анімація, мікровзаємодії та нестандартні візуальні рішення.", icon: WandSparkles },
+  { no: "04", title: "Digital experiences", desc: "Цілісні онлайн-досвіди від першої ідеї до запуску.", icon: Layers3 },
 ];
+const stack = ["NEXT.JS", "REACT", "TYPESCRIPT", "JAVASCRIPT", "CSS / SCSS", "FIGMA", "GSAP", "SUPABASE"];
+
+function Reveal({ children, className = "", delay = 0 }: { children: React.ReactNode; className?: string; delay?: number }) {
+  const reduce = useReducedMotion();
+  return (
+    <motion.div className={className} initial={reduce ? false : { opacity: 0, y: 32 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.16 }} transition={{ duration: reduce ? 0 : 0.72, delay, ease: [0.22, 1, 0.36, 1] }}>
+      {children}
+    </motion.div>
+  );
+}
 
 export default function Home() {
+  const [filter, setFilter] = useState("all");
+  const [menuOpen, setMenuOpen] = useState(false);
+  const visibleProjects = useMemo(() => projects.filter((project) => filter === "all" || project.category === filter), [filter]);
+
   return (
     <main>
       <div className="noise" aria-hidden="true" />
       <header className="site-header wrap">
         <Link className="wordmark" href="/" aria-label="IGOR ULYCH home">IGOR ULYCH<span>®</span></Link>
-        <nav className="main-nav" aria-label="Main navigation">
-          <a href="#work">Проєкти</a><a href="#about">Про мене</a><a href="#services">Послуги</a>
+        <nav className={menuOpen ? "main-nav is-open" : "main-nav"} aria-label="Головна навігація">
+          <a href="#work" onClick={() => setMenuOpen(false)}>Проєкти <span>01</span></a>
+          <a href="#about" onClick={() => setMenuOpen(false)}>Про мене <span>02</span></a>
+          <a href="#services" onClick={() => setMenuOpen(false)}>Послуги <span>03</span></a>
         </nav>
         <a className="header-cta" href="#contact">Обговорити проєкт <ArrowUpRight size={15} /></a>
+        <button className="menu-toggle" aria-label={menuOpen ? "Закрити меню" : "Відкрити меню"} onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X /> : <span><i /><i /></span>}</button>
       </header>
 
       <section className="hero wrap">
         <div className="hero-kicker"><span className="status-dot" /> INDEPENDENT CREATIVE DEVELOPER <span className="kicker-year">UKRAINE · 2026</span></div>
-        <h1>Ідеї, що<br /><span className="outline">мають</span> <span className="lime">характер.</span></h1>
-        <div className="hero-bottom">
-          <p className="hero-description">Створюю цифрові продукти на перетині <strong>дизайну, технологій та емоцій.</strong> Від першого ескізу до останнього рядка коду.</p>
-          <a href="#work" className="round-link" aria-label="Переглянути проєкти"><ArrowDownRight size={25} /></a>
-          <div className="hero-side-note">DESIGN WITH CHARACTER<br />CODE WITH PURPOSE<span>✳</span></div>
-        </div>
-        <div className="hero-art" aria-label="Абстрактна композиція з тривимірними геометричними формами">
+        <motion.div className="hero-copy" initial="hidden" animate="show" variants={{ hidden: {}, show: { transition: { staggerChildren: 0.13, delayChildren: 0.12 } } }}>
+          <motion.p className="hero-pretitle" variants={{ hidden: { opacity: 0, y: 16 }, show: { opacity: 1, y: 0, transition: { duration: .6 } } }}>DIGITAL DESIGNER / DEVELOPER</motion.p>
+          <motion.h1 variants={{ hidden: { opacity: 0, y: 48 }, show: { opacity: 1, y: 0, transition: { duration: .9, ease: [0.22, 1, .36, 1] } } }}>Ідеї, що<br /><span className="outline">мають</span> <span className="lime">характер.</span></motion.h1>
+          <motion.div className="hero-bottom" variants={{ hidden: { opacity: 0, y: 20 }, show: { opacity: 1, y: 0, transition: { duration: .7 } } }}>
+            <p className="hero-description">Створюю цифрові продукти на перетині <strong>дизайну, технологій та емоцій.</strong> Від першого ескізу до останнього рядка коду.</p>
+            <a href="#work" className="round-link" aria-label="Переглянути проєкти"><ArrowDownRight size={25} /></a>
+            <div className="hero-side-note">DESIGN WITH CHARACTER<br />CODE WITH PURPOSE<span>✳</span></div>
+          </motion.div>
+        </motion.div>
+        <motion.div className="hero-art" aria-label="Абстрактна тривимірна композиція" animate={{ y: [0, -13, 0], rotate: [0, 2, 0] }} transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}>
           <div className="art-orbit orbit-one" /><div className="art-orbit orbit-two" />
           <div className="art-disc"><span>U</span></div>
           <div className="art-cross">✳</div><div className="art-index">CREATIVE<br />DEPT. / 001</div>
           <div className="art-caption">DIGITAL WORLDS<br />BUILT WITH INTENTION</div>
-        </div>
-        <div className="hero-foot"><span>SCROLL TO EXPLORE</span><span>AVAILABLE FOR SELECT PROJECTS <i /></span></div>
+        </motion.div>
+        <div className="hero-foot"><span>SCROLL TO EXPLORE <ArrowDown size={11} /></span><span>AVAILABLE FOR SELECT PROJECTS <i /></span></div>
+        <div className="hero-vertical">INDEPENDENT BY DESIGN — EST. 2026</div>
       </section>
+
+      <div className="ticker" aria-label="Design, code, creativity">
+        <div className="ticker-track">{Array.from({ length: 4 }).map((_, i) => <span key={i}>DESIGN <b>✳</b> CODE <b>✳</b> CREATE <b>✳</b> REPEAT <b>✳</b> </span>)}</div>
+      </div>
 
       <section className="work-section section wrap" id="work">
         <div className="section-top"><span className="eyebrow">01 / SELECTED WORK</span><span className="section-note">A FEW THINGS MADE WITH PURPOSE</span></div>
         <div className="section-heading"><h2>Вибрані<br /><em>проєкти.</em></h2><p>Кожен проєкт — окрема історія. Різні завдання, спільний підхід: увага до деталей і безкомпромісна якість.</p></div>
-        <div className="project-list">
-          {projects.map((project) => (
-            <article className="project-card" key={project.number}>
-              <div className={`project-visual ${project.color}`}>
-                <span className="project-visual-label">{project.type}</span>
-                <span className="project-visual-mark">{project.number === "01" ? "味" : project.number === "02" ? "Y." : "K."}</span>
-                <span className="project-visual-bottom">DIGITAL EXPERIENCE <ArrowUpRight size={18} /></span>
-              </div>
-              <div className="project-meta"><span>{project.number} / {project.type}</span><span>{project.year}</span></div>
-              <div className="project-title"><h3>{project.name}</h3><p>{project.detail}</p><span className="project-arrow"><MoveUpRight size={21} /></span></div>
-            </article>
-          ))}
-        </div>
+        <div className="project-toolbar"><span>ПОКАЗАТИ:</span><div className="filter-list">{filters.map((item) => <button key={item.value} className={filter === item.value ? "filter-button active" : "filter-button"} onClick={() => setFilter(item.value)}>{item.label}</button>)}</div><span className="project-count">0{visibleProjects.length} / 03</span></div>
+        <motion.div className="project-list" layout>
+          <AnimatePresence mode="popLayout">
+            {visibleProjects.map((project, index) => (
+              <motion.article className={index === 0 && filter === "all" ? "project-card project-featured" : "project-card"} key={project.id} layout initial={{ opacity: 0, y: 35 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 20 }} transition={{ duration: .45, ease: [0.22, 1, .36, 1] }}>
+                <div className={`project-visual ${project.tone}`}>
+                  <div className="visual-grid" />
+                  <span className="project-visual-label">{project.tag}</span>
+                  <div className="project-visual-center"><span className="project-symbol">{project.symbol}</span><span className="project-wordmark">{project.mark}</span></div>
+                  <span className="project-visual-bottom">VIEW CASE STUDY <span><ArrowUpRight size={17} /></span></span>
+                  <span className="visual-index">PROJECT / {project.id}</span>
+                </div>
+                <div className="project-meta"><span>{project.id} / {project.type.toUpperCase()}</span><span>{project.year}</span></div>
+                <div className="project-title"><h3>{project.name}</h3><p>{project.description}</p><span className="project-arrow"><MoveUpRight size={20} /></span></div>
+              </motion.article>
+            ))}
+          </AnimatePresence>
+        </motion.div>
       </section>
 
       <section className="about-section section" id="about">
         <div className="wrap about-grid">
-          <div><span className="eyebrow">02 / THE PERSON BEHIND THE PIXELS</span><h2>Дизайн — це<br />не декор.<br /><em>Це відчуття.</em></h2></div>
-          <div className="about-copy"><Asterisk className="about-star" size={38} /><p className="about-lead">Я Ігор — незалежний digital-дизайнер і розробник. Поєдную візуальне мислення з інженерним підходом, щоб створювати не просто красиві сайти, а цілісні цифрові продукти.</p><p>Мені цікаво знаходити нестандартні рішення, працювати з формою, типографікою, рухом і технологіями. Люблю, коли кожна деталь має сенс, а результат працює не лише на екрані, а й для бізнесу.</p><a className="text-link" href="#contact">Познайомимось ближче <ArrowUpRight size={16} /></a></div>
+          <Reveal><span className="eyebrow">02 / THE PERSON BEHIND THE PIXELS</span><h2>Дизайн — це<br />не декор.<br /><em>Це відчуття.</em></h2><div className="about-stamp"><span>IGOR<br />ULYCH</span><Asterisk size={42} /></div></Reveal>
+          <Reveal className="about-copy" delay={.12}><Asterisk className="about-star" size={38} /><p className="about-lead">Я Ігор — незалежний digital-дизайнер і розробник. Поєдную візуальне мислення з інженерним підходом, щоб створювати не просто красиві сайти, а цілісні цифрові продукти.</p><p>Мені цікаво знаходити нестандартні рішення, працювати з формою, типографікою, рухом і технологіями. Люблю, коли кожна деталь має сенс, а результат працює не лише на екрані, а й для бізнесу.</p><a className="text-link" href="#contact">Познайомимось ближче <ArrowUpRight size={16} /></a></Reveal>
         </div>
       </section>
 
       <section className="services-section section wrap" id="services">
         <div className="section-top"><span className="eyebrow">03 / WHAT I DO</span><span className="section-note">FROM CONCEPT TO REALITY</span></div>
         <div className="section-heading"><h2>Можу бути<br /><em>корисним.</em></h2><p>Залучаю потрібні інструменти та технології під конкретну задачу — без зайвої складності.</p></div>
-        <div className="service-list">{services.map(([n, title, desc]) => <div className="service-row" key={n}><span>{n}</span><h3>{title}</h3><p>{desc}</p><ArrowUpRight size={19} /></div>)}</div>
+        <div className="service-list">{services.map(({ no, title, desc, icon: Icon }) => <motion.div className="service-row" key={no} whileHover={{ x: 8, backgroundColor: "rgba(199,243,107,.035)" }} transition={{ duration: .25 }}><span>{no}</span><div className="service-icon"><Icon size={20} /></div><h3>{title}</h3><p>{desc}</p><ArrowUpRight size={19} /></motion.div>)}</div>
       </section>
 
-      <section className="contact-section" id="contact"><div className="wrap contact-inner"><span className="eyebrow">04 / HAVE A GOOD ONE IN MIND?</span><h2>Створімо щось<br /><em>особливе.</em></h2><a className="contact-button" href="mailto:ulichigor55@gmail.com">Написати мені <ArrowUpRight size={20} /></a><p>Відкритий до цікавих проєктів та співпраці.</p></div></section>
+      <section className="toolkit-section"><div className="wrap toolkit-inner"><div><span className="eyebrow">04 / MY TOOLKIT</span><h2>Інструменти<br /><em>для ідей.</em></h2></div><div className="toolkit-copy"><p>Технології — це матеріал. Головне — те, що ми з нього створюємо.</p><div className="stack-grid">{stack.map((item, i) => <motion.span key={item} initial={{ opacity: 0, y: 14 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * .06 }}>{item}</motion.span>)}</div></div></div></section>
 
-      <footer className="site-footer wrap"><Link className="wordmark" href="/">IGOR ULYCH<span>®</span></Link><span>© 2026 · INDEPENDENT BY DESIGN</span><div><a href="mailto:ulichigor55@gmail.com">EMAIL</a><a href="https://github.com/UlichIgor" target="_blank" rel="noreferrer">GITHUB <ArrowUpRight size={12} /></a></div></footer>
+      <section className="contact-section" id="contact"><div className="wrap contact-inner"><span className="eyebrow">05 / HAVE A GOOD ONE IN MIND?</span><h2>Створімо щось<br /><em>особливе.</em></h2><a className="contact-button" href="mailto:ulichigor55@gmail.com">Написати мені <ArrowUpRight size={20} /></a><p>Відкритий до цікавих проєктів та співпраці.</p><div className="contact-orbit">LET'S MAKE IT MATTER <Sparkles size={17} /></div></div></section>
+
+      <footer className="site-footer wrap"><Link className="wordmark" href="/">IGOR ULYCH<span>®</span></Link><span>© 2026 · INDEPENDENT BY DESIGN</span><div><a href="mailto:ulichigor55@gmail.com">EMAIL <ArrowUpRight size={12} /></a><a href="https://github.com/UlichIgor" target="_blank" rel="noreferrer"><Github size={13} /> GITHUB</a><a href="https://www.instagram.com/" target="_blank" rel="noreferrer"><Instagram size={13} /> INSTAGRAM</a><a href="https://www.figma.com/" target="_blank" rel="noreferrer"><Figma size={13} /> FIGMA</a><a href="https://dribbble.com/" target="_blank" rel="noreferrer"><Dribbble size={13} /> DRIBBBLE</a></div></footer>
     </main>
   );
 }
