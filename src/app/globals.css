@@ -259,3 +259,26 @@
 @media (max-width: 760px) {
   .about-photo-frame { min-height: 0; aspect-ratio: 4 / 5; }
 }
+
+
+/* About page — profile portrait */
+.inner-text-section { grid-template-columns: minmax(280px, .82fr) minmax(0, 1.18fr); gap: clamp(42px, 8vw, 120px); }
+.about-photo-card { position: relative; min-height: 540px; margin: 0; overflow: hidden; isolation: isolate; background: #1b2018; border: 1px solid rgba(199,243,107,.2); }
+.about-profile-photo { object-fit: cover; object-position: center 28%; transition: transform .8s cubic-bezier(.2,.8,.2,1); }
+.about-photo-card:hover .about-profile-photo { transform: scale(1.035); }
+.about-photo-shade { position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(180deg, rgba(8,10,8,.08) 35%, rgba(8,10,8,.78) 100%); }
+.about-photo-card figcaption { position: absolute; z-index: 2; left: 25px; right: 25px; bottom: 24px; display: flex; flex-direction: column; gap: 7px; }
+.about-photo-card figcaption span:first-child { color: #f2f1ec; font-size: 19px; font-weight: 800; letter-spacing: .08em; }
+.about-photo-card figcaption span:last-child,.about-photo-index { color: #c7f36b; font: 9px var(--mono); letter-spacing: 1.4px; }
+.about-photo-index { position: absolute; z-index: 2; top: 22px; left: 24px; }
+.about-copy-block { min-width: 0; }
+.about-copy-block h2 { margin: 24px 0; font-size: clamp(38px, 6vw, 72px); line-height: .98; letter-spacing: -.065em; }
+.about-copy-block h2 em { color: #c7f36b; font-style: normal; }
+.about-copy-block p { max-width: 650px; color: #a9aaa2; line-height: 1.8; font-size: 16px; }
+@media (max-width: 760px) {
+  .inner-text-section { grid-template-columns: 1fr; gap: 38px; padding-bottom: 95px; }
+  .about-photo-card { min-height: min(118vw, 520px); }
+  .about-copy-block h2 { font-size: clamp(38px, 10vw, 60px); }
+  .about-copy-block p { font-size: 14px; }
+}
+@media (prefers-reduced-motion: reduce) { .about-profile-photo { transition: none; } }
