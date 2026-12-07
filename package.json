@@ -25,5 +25,8 @@
     "eslint-config-next": "^16.0.0",
     "tailwindcss": "^4.1.0",
     "typescript": "^5.9.0"
+  },
+  "overrides": {
+    "@typescript-eslint/typescript-estree": "8.74.0"
   }
 }
