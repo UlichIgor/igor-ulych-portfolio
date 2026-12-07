@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://igor-ulych.vercel.app"),
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://igor-ulych-portfolio.pages.dev"),
   title: {
     default: "IGOR ULYCH® — Creative Developer & Digital Designer",
     template: "%s — IGOR ULYCH®",
