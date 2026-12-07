@@ -24,6 +24,7 @@ const services = [
   { no: "04", title: "Digital experiences", desc: "Цілісні онлайн-досвіди від першої ідеї до запуску.", icon: Layers3 },
 ];
 const stack = ["NEXT.JS", "REACT", "TYPESCRIPT", "JAVASCRIPT", "CSS / SCSS", "FIGMA", "GSAP", "SUPABASE"];
+const tickerPhrase = "DESIGN ✳ CODE ✳ CREATE ✳ REPEAT ✳";
 
 function Reveal({ children, className = "", delay = 0 }: { children: ReactNode; className?: string; delay?: number }) {
   const reduce = useReducedMotion();
@@ -37,6 +38,7 @@ function Reveal({ children, className = "", delay = 0 }: { children: ReactNode; 
 export default function Home() {
   const [filter, setFilter] = useState("all");
   const [menuOpen, setMenuOpen] = useState(false);
+  const reducedMotion = useReducedMotion();
   const visibleProjects = useMemo(() => projects.filter((project) => filter === "all" || project.category === filter), [filter]);
 
   return (
@@ -83,7 +85,21 @@ export default function Home() {
       </section>
 
       <div className="ticker" aria-label="Design, code, creativity">
-        <div className="ticker-track">{Array.from({ length: 4 }).map((_, i) => <span key={i}>DESIGN <b>✳</b> CODE <b>✳</b> CREATE <b>✳</b> REPEAT <b>✳</b> </span>)}</div>
+        <div className="ticker-track" aria-hidden="true">{Array.from({ length: 4 }).map((_, copyIndex) => (
+          <span className="ticker-run" key={copyIndex}>{Array.from(tickerPhrase).map((character, charIndex) => {
+            const sequenceIndex = copyIndex * tickerPhrase.length + charIndex;
+            const isSymbol = character === "✳";
+            return (
+              <motion.span
+                className={isSymbol ? "ticker-char ticker-star" : "ticker-char"}
+                key={`${copyIndex}-${charIndex}`}
+                initial={reducedMotion ? false : { opacity: 0, x: sequenceIndex % 2 === 0 ? -52 : 52, y: sequenceIndex % 3 === 0 ? -34 : 34, rotate: sequenceIndex % 2 === 0 ? -28 : 28, scale: .65, filter: "blur(7px)" }}
+                animate={{ opacity: 1, x: 0, y: 0, rotate: 0, scale: 1, filter: "blur(0px)" }}
+                transition={{ duration: reducedMotion ? 0 : .72, delay: reducedMotion ? 0 : Math.min(sequenceIndex * .012, 1.5), ease: [0.22, 1, 0.36, 1] }}
+              >{character === " " ? "\u00a0" : character}</motion.span>
+            );
+          })}</span>
+        ))}</div>
       </div>
 
       <section className="work-section section wrap" id="work">
