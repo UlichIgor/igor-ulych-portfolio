@@ -7,10 +7,10 @@ type GalleryItem = { src: string; alt: string; caption: string };
 type CaseStudyProps = {
   number: string; name: string; category: string; intro: string; challenge: string;
   approach: string[]; outcome: string; accent: string; coverImage: string; coverAlt: string;
-  gallery: GalleryItem[]; liveUrl: string; repoUrl: string; next: { href: string; name: string };
+  gallery: GalleryItem[]; atmosphereImage?: string; atmosphereAlt?: string; atmosphereCaption?: string; liveUrl: string; repoUrl: string; next: { href: string; name: string };
 };
 
-export default function CaseStudy({ number, name, category, intro, challenge, approach, outcome, accent, coverImage, coverAlt, gallery, liveUrl, repoUrl, next }: CaseStudyProps) {
+export default function CaseStudy({ number, name, category, intro, challenge, approach, outcome, accent, coverImage, coverAlt, gallery, atmosphereImage, atmosphereAlt, atmosphereCaption, liveUrl, repoUrl, next }: CaseStudyProps) {
   return (
     <InnerPageShell>
       <article className="case-study wrap">
@@ -28,7 +28,7 @@ export default function CaseStudy({ number, name, category, intro, challenge, ap
         <div className="case-external-links"><a href={liveUrl} target="_blank" rel="noreferrer">Відкрити проєкт <ExternalLink size={15}/></a><a href={repoUrl} target="_blank" rel="noreferrer">GitHub <ExternalLink size={15}/></a></div>
         <section className="case-content-grid"><div><span className="eyebrow">01 / THE CHALLENGE</span><h2>Завдання<br/><em>проєкту.</em></h2></div><p>{challenge}</p></section>
         <section className="case-approach"><span className="eyebrow">02 / THE APPROACH</span><h2>Як це<br/><em>працює.</em></h2><ul>{approach.map((item) => <li key={item}><Check size={17}/>{item}</li>)}</ul></section>
-        <section className="case-gallery"><div className="case-gallery-heading"><span className="eyebrow">VISUAL / DETAILS</span><h2>У деталях<span>.</span></h2></div><div className="case-gallery-grid">{gallery.map((item) => <figure key={item.src}><div className="case-gallery-image"><Image src={item.src} alt={item.alt} fill unoptimized sizes="(max-width: 700px) 100vw, 50vw" /></div><figcaption>{item.caption}</figcaption></figure>)}</div></section>
+        {atmosphereImage && <section className="case-atmosphere" style={{ backgroundImage: `linear-gradient(90deg, rgba(8,10,8,.76), rgba(8,10,8,.18)), url("${atmosphereImage}")` }} role="img" aria-label={atmosphereAlt || atmosphereCaption || name}><div className="case-atmosphere-copy"><span className="eyebrow">BRAND ATMOSPHERE</span><h2>Атмосфера<br/><em>та стиль бренду.</em></h2><p>{atmosphereCaption}</p></div></section>}\n        <section className="case-gallery"><div className="case-gallery-heading"><span className="eyebrow">VISUAL / DETAILS</span><h2>У деталях<span>.</span></h2></div><div className="case-gallery-grid">{gallery.map((item) => <figure key={item.src}><div className="case-gallery-image"><Image src={item.src} alt={item.alt} fill unoptimized sizes="(max-width: 700px) 100vw, 50vw" /></div><figcaption>{item.caption}</figcaption></figure>)}</div></section>
         <section className="case-outcome"><span className="eyebrow">03 / THE RESULT</span><h2>Результат —<br/><em>цілісний досвід.</em></h2><p>{outcome}</p></section>
         <Link className="case-next" href={next.href}><span>НАСТУПНИЙ ПРОЄКТ</span><strong>{next.name}<ArrowUpRight size={22}/></strong></Link>
       </article>
