@@ -3,7 +3,8 @@ const media = "https://raw.githubusercontent.com/UlichIgor/delivery/main/public/
 export default function FeastSushiCase() {
   return <CaseStudy number="01" name="Feast Sushi" category="E-commerce / Food delivery" accent="sushi"
     coverImage={`${media}/poster1.webp`} coverAlt="Фірмовий візуал Feast Sushi"
-    atmosphereImage={`${media}/uboutfon-images.png`} atmosphereAlt="Фонове зображення сторінки про Feast Sushi" atmosphereCaption="Атмосфера та стиль бренду"\n    gallery={[
+    atmosphereImage={`${media}/uboutfon-images.png`} atmosphereAlt="Фонове зображення сторінки про Feast Sushi" atmosphereCaption="Атмосфера та стиль бренду"
+    gallery={[
       {src:`${media}/poster2.webp`,alt:"Промоматеріал Feast Sushi",caption:"Візуальна комунікація бренду"},
       {src:`${media}/grand-set-filadelfii.webp`,alt:"Сет ролів Філадельфія",caption:"Апетитна презентація меню"},
       
