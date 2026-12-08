@@ -282,3 +282,145 @@
   .about-copy-block p { font-size: 14px; }
 }
 @media (prefers-reduced-motion: reduce) { .about-profile-photo { transition: none; } }
+
+
+/* Services — neon interaction polish */
+.inner-services {
+  position: relative;
+}
+.inner-service-row {
+  position: relative;
+  isolation: isolate;
+  grid-template-columns: 55px 50px minmax(0, 1fr) 24px;
+  border-color: rgba(199,243,107,.16);
+  transition: background .35s ease, border-color .35s ease, transform .35s ease, padding .35s ease;
+}
+.inner-service-row::before {
+  content: "";
+  position: absolute;
+  inset: 0 -18px;
+  z-index: -1;
+  background: linear-gradient(100deg, rgba(199,243,107,.10), rgba(199,243,107,.025) 55%, transparent);
+  opacity: 0;
+  transform: translateX(-10px);
+  transition: opacity .35s ease, transform .35s ease;
+  pointer-events: none;
+}
+.inner-service-row::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  width: 0;
+  height: 1px;
+  background: #c7f36b;
+  box-shadow: 0 0 12px rgba(199,243,107,.75);
+  transition: width .45s ease;
+}
+.inner-service-row > span {
+  font-family: var(--mono);
+  letter-spacing: .08em;
+  transition: color .3s ease, text-shadow .3s ease;
+}
+.inner-service-row > svg:first-of-type {
+  width: 46px;
+  height: 46px;
+  padding: 10px;
+  border: 1px solid rgba(199,243,107,.28);
+  border-radius: 50%;
+  filter: drop-shadow(0 0 0 transparent);
+  transition: transform .4s cubic-bezier(.2,.8,.2,1), background .35s ease, border-color .35s ease, filter .35s ease;
+}
+.inner-service-row > svg:last-child {
+  transition: transform .35s ease, filter .35s ease;
+}
+.inner-service-row h2 {
+  transition: color .3s ease, transform .35s ease;
+}
+.inner-service-row p {
+  transition: color .3s ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .inner-service-row:hover,
+  .inner-service-row:focus-within {
+    transform: translateX(8px);
+    border-top-color: rgba(199,243,107,.55);
+  }
+  .inner-service-row:hover::before,
+  .inner-service-row:focus-within::before {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  .inner-service-row:hover::after,
+  .inner-service-row:focus-within::after {
+    width: 100%;
+  }
+  .inner-service-row:hover > svg:first-of-type,
+  .inner-service-row:focus-within > svg:first-of-type {
+    color: #c7f36b;
+    background: rgba(199,243,107,.10);
+    border-color: #c7f36b;
+    transform: rotate(-8deg) scale(1.08);
+    filter: drop-shadow(0 0 9px rgba(199,243,107,.48));
+  }
+  .inner-service-row:hover > svg:last-child,
+  .inner-service-row:focus-within > svg:last-child {
+    transform: translate(4px,-4px);
+    filter: drop-shadow(0 0 7px rgba(199,243,107,.65));
+  }
+  .inner-service-row:hover h2,
+  .inner-service-row:focus-within h2 {
+    color: #c7f36b;
+    transform: translateX(3px);
+  }
+  .inner-service-row:hover p,
+  .inner-service-row:focus-within p {
+    color: #d0d2c8;
+  }
+}
+@media (max-width: 760px) {
+  .inner-services { padding-bottom: 95px; }
+  .inner-service-row {
+    grid-template-columns: 30px 42px minmax(0,1fr) 18px;
+    gap: 12px;
+    padding: 25px 0;
+  }
+  .inner-service-row::before { inset: 0 -8px; }
+  .inner-service-row > svg:first-of-type {
+    width: 40px;
+    height: 40px;
+    padding: 9px;
+  }
+  .inner-service-row h2 {
+    font-size: clamp(18px, 4.5vw, 25px);
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+  }
+  .inner-service-row p {
+    font-size: 13px;
+    line-height: 1.55;
+    overflow-wrap: anywhere;
+  }
+}
+@media (max-width: 380px) {
+  .inner-service-row {
+    grid-template-columns: 24px 36px minmax(0,1fr) 15px;
+    gap: 8px;
+    padding: 22px 0;
+  }
+  .inner-service-row > svg:first-of-type {
+    width: 34px;
+    height: 34px;
+    padding: 7px;
+  }
+  .inner-service-row > span { font-size: 10px; }
+  .inner-service-row h2 { font-size: 17px; }
+  .inner-service-row p { font-size: 12px; }
+  .inner-service-row > svg:last-child { width: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .inner-service-row, .inner-service-row::before, .inner-service-row::after,
+  .inner-service-row > svg, .inner-service-row h2, .inner-service-row p {
+    transition: none !important;
+  }
+}
