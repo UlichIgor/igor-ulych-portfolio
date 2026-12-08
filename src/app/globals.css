@@ -424,3 +424,10 @@
     transition: none !important;
   }
 }
+
+
+/* Homepage hero — approved portfolio banner */
+.hero-experiment .hero-banner-frame{width:100%;max-width:520px;height:auto;aspect-ratio:1672/941;justify-self:center;position:relative;inset:auto;overflow:hidden;border:1px solid rgba(199,243,107,.22);border-radius:2px;background:#171916;box-shadow:0 24px 80px rgba(0,0,0,.28);perspective:none;transform-style:flat}
+.hero-banner-image{object-fit:cover;object-position:center;display:block}
+@media(max-width:900px){.hero-experiment{min-height:0}.hero-experiment-grid{grid-template-columns:minmax(0,1fr) minmax(260px,.9fr);gap:18px}.hero-experiment .hero-banner-frame{max-width:100%}.hero-experiment .hero-copy{min-width:0}.hero-manifesto{font-size:clamp(58px,8vw,100px)}}
+@media(max-width:650px){.hero-experiment{min-height:0;padding-top:32px;padding-bottom:28px;gap:28px}.hero-experiment-grid{grid-template-columns:minmax(0,1fr);gap:18px}.hero-experiment .hero-copy{padding:38px 0 8px}.hero-manifesto{font-size:clamp(58px,14vw,88px);white-space:normal}.hero-experiment .hero-bottom{margin-top:28px}.hero-experiment .hero-banner-frame{width:100%;max-width:none;aspect-ratio:1672/941;justify-self:stretch}.hero-underbar{gap:10px;flex-wrap:wrap;font-size:7px}.hero-underbar>span:last-child{display:none}}

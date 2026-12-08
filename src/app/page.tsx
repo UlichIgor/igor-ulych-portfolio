@@ -70,14 +70,8 @@ export default function Home() {
               <a href="#work" className="round-link" aria-label="Переглянути проєкти"><ArrowDownRight size={25} /></a>
             </motion.div>
           </motion.div>
-          <motion.div className="hero-art hero-art-interactive" aria-hidden="true" animate={{ y: [0, -12, 0], rotate: [0, 1.5, 0] }} transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}>
-            <div className="hero-art-grid" />
-            <div className="art-orbit orbit-one" /><div className="art-orbit orbit-two" /><div className="art-orbit orbit-three" />
-            <div className="art-core"><span>U</span><i /></div>
-            <div className="art-satellite satellite-one" /><div className="art-satellite satellite-two" />
-            <span className="art-cross">✳</span>
-            <span className="art-index">INTERACTIVE<br />OBJECT / 001</span>
-            <span className="art-caption">FORM FOLLOWS<br />IMAGINATION</span>
+          <motion.div className="hero-art hero-art-interactive hero-banner-frame" aria-label="Портфоліо Ігоря Улича — головний банер" animate={{ y: [0, -8, 0] }} transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}>
+            <Image src="/images/portfolio-hero.webp" alt="Головний візуальний банер портфоліо Ігоря Улича" fill priority sizes="(max-width: 650px) 92vw, (max-width: 900px) 46vw, 42vw" className="hero-banner-image" />
           </motion.div>
         </div>
         <div className="hero-underbar"><span>DESIGN × CODE × EXPERIENCE</span><span className="hero-scroll">SCROLL TO EXPLORE <ArrowDown size={12} /></span><span>AVAILABLE FOR SELECT PROJECTS <i /></span></div>
