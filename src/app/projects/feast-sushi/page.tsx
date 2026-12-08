@@ -3,10 +3,10 @@ const media = "https://raw.githubusercontent.com/UlichIgor/delivery/main/public/
 export default function FeastSushiCase() {
   return <CaseStudy number="01" name="Feast Sushi" category="E-commerce / Food delivery" accent="sushi"
     coverImage={`${media}/poster1.webp`} coverAlt="Фірмовий візуал Feast Sushi"
-    gallery={[
+    atmosphereImage={`${media}/uboutfon-images.png`} atmosphereAlt="Фонове зображення сторінки про Feast Sushi" atmosphereCaption="Атмосфера та стиль бренду"\n    gallery={[
       {src:`${media}/poster2.webp`,alt:"Промоматеріал Feast Sushi",caption:"Візуальна комунікація бренду"},
       {src:`${media}/grand-set-filadelfii.webp`,alt:"Сет ролів Філадельфія",caption:"Апетитна презентація меню"},
-      {src:`${media}/uboutfon-images.png`,alt:"Фонове зображення сторінки про Feast Sushi",caption:"Атмосфера та стиль бренду"}
+      
     ]}
     liveUrl="https://ulichigor.github.io/delivery/#/" repoUrl="https://github.com/UlichIgor/delivery"
     intro="Цифровий досвід для доставки японської кухні Feast Sushi у Чернігові — з виразною айдентикою та простим шляхом від перегляду меню до замовлення."
