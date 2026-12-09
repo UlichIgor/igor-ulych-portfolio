@@ -4,9 +4,9 @@ import { ArrowUpRight } from "lucide-react";
 import InnerPageShell from "@/components/InnerPageShell";
 
 const projects = [
-  { number: "01", name: "Feast Sushi", type: "E-commerce experience", description: "Цифровий простір для бренду доставки японської кухні: апетитна подача, каталог страв і зручний шлях до замовлення.", href: "/projects/feast-sushi", tone: "sushi", mark: "FEAST", image: "https://raw.githubusercontent.com/UlichIgor/delivery/main/public/images/poster1.webp", alt: "Фірмовий візуал Feast Sushi" },
+  { number: "01", name: "Feast Sushi", type: "E-commerce experience", description: "Цифровий сервіс доставки японської кухні з каталогом, кошиком і вдосконаленим мобільним оформленням замовлення.", href: "/projects/feast-sushi", tone: "sushi", mark: "FEAST", image: "https://raw.githubusercontent.com/UlichIgor/delivery/main/public/images/poster1.webp", alt: "Фірмовий візуал Feast Sushi" },
   { number: "02", name: "BARBERIA · YARO", type: "Brand & booking", description: "Преміальна цифрова присутність барбершопу з портфоліо робіт, послугами та онлайн-записом.", href: "/projects/barberia-yaro", tone: "barber", mark: "YARO", image: "https://raw.githubusercontent.com/UlichIgor/BARBERIA/main/public/images/barber-hero.jpg", alt: "Головний візуал BARBERIA YARO" },
-  { number: "03", name: "Kitchen Shop", type: "E-commerce platform", description: "Демонстраційний інтернет-магазин товарів для дому з категоріями, картками товарів та smart home напрямом.", href: "/projects/kitchen-shop", tone: "kitchen", mark: "KITCHEN", image: "https://raw.githubusercontent.com/UlichIgor/kitchen-shop/main/public/img/hero-bg.webp", alt: "Візуал магазину Kitchen Shop" },
+  { number: "03", name: "Kitchen Shop", type: "E-commerce platform", description: "Адаптивний інтернет-магазин із преміальною презентацією Smart Home, каталогом товарів і розумним освітленням.", href: "/projects/kitchen-shop", tone: "kitchen", mark: "KITCHEN", image: "https://raw.githubusercontent.com/UlichIgor/kitchen-shop/main/public/img/hero-bg.webp", alt: "Візуал магазину Kitchen Shop" },
 ];
 
 export default function ProjectsPage() {
