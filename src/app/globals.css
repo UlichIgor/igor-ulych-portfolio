@@ -584,3 +584,55 @@
     letter-spacing:.8px;
   }
 }
+
+
+/* Interactive water-surface ripples on the portfolio TV screen */
+.hero-tv-screen{
+  isolation:isolate;
+}
+.hero-tv-water-ripple{
+  position:absolute;
+  z-index:3;
+  left:50%;
+  top:50%;
+  width:clamp(90px,14vw,190px);
+  aspect-ratio:1;
+  border:1px solid rgba(220,248,255,.62);
+  border-radius:50%;
+  opacity:0;
+  pointer-events:none;
+  transform:translate(-50%,-50%) scale(.12);
+  box-shadow:
+    0 0 10px rgba(190,235,255,.12),
+    inset 0 0 12px rgba(220,248,255,.08);
+  background:radial-gradient(circle,rgba(205,239,255,.10) 0%,rgba(205,239,255,.035) 48%,transparent 70%);
+  mix-blend-mode:screen;
+}
+.hero-tv-water-ripple::after{
+  content:"";
+  position:absolute;
+  inset:12%;
+  border:1px solid rgba(220,248,255,.32);
+  border-radius:50%;
+  filter:blur(1px);
+}
+@media(hover:hover) and (pointer:fine){
+  .hero-tv-screen:hover .hero-tv-water-ripple{
+    animation:tv-water-ripple 2.8s cubic-bezier(.12,.62,.28,1) infinite;
+  }
+  .hero-tv-screen:hover .ripple-two{animation-delay:.92s}
+  .hero-tv-screen:hover .ripple-three{animation-delay:1.84s}
+  .hero-tv-screen:hover .hero-banner-image{
+    filter:saturate(1.08) brightness(1.035);
+    transition:filter .6s ease;
+  }
+}
+@keyframes tv-water-ripple{
+  0%{opacity:0;transform:translate(-50%,-50%) scale(.12)}
+  12%{opacity:.62}
+  72%{opacity:.22}
+  100%{opacity:0;transform:translate(-50%,-50%) scale(4.8)}
+}
+@media(prefers-reduced-motion:reduce){
+  .hero-tv-water-ripple{display:none}
+}
