@@ -554,3 +554,33 @@
     justify-self:stretch;
   }
 }
+
+
+/* TV slogan — oversized typography extending 25% beyond screen width */
+.hero-experiment .hero-tv-brand{
+  left:50%;
+  width:125%;
+  max-width:none;
+  font-size:clamp(12px,1.45vw,21px);
+  letter-spacing:clamp(1px,.22vw,3px);
+  line-height:1.15;
+  text-align:center;
+  white-space:nowrap;
+  overflow:visible;
+  transform:translateX(-50%);
+}
+@media(max-width:900px){
+  .hero-experiment .hero-tv-brand{
+    width:125%;
+    font-size:clamp(11px,1.7vw,16px);
+    letter-spacing:1.5px;
+  }
+}
+@media(max-width:650px){
+  .hero-experiment .hero-tv-brand{
+    width:125%;
+    bottom:6px;
+    font-size:clamp(9px,2.7vw,13px);
+    letter-spacing:.8px;
+  }
+}
