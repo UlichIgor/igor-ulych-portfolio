@@ -636,3 +636,28 @@
 @media(prefers-reduced-motion:reduce){
   .hero-tv-water-ripple{display:none}
 }
+
+
+/* TV slogan — larger, bolder presence across the television bezel */
+.hero-experiment .hero-tv-brand{
+  width:150%;
+  font-size:clamp(18px,2.5vw,36px);
+  font-weight:600;
+  letter-spacing:clamp(1.4px,.28vw,4px);
+  line-height:1.08;
+  text-shadow:0 2px 8px rgba(0,0,0,.95),0 0 14px rgba(0,0,0,.65);
+}
+@media(max-width:900px){
+  .hero-experiment .hero-tv-brand{
+    width:150%;
+    font-size:clamp(15px,2.6vw,24px);
+    letter-spacing:2px;
+  }
+}
+@media(max-width:650px){
+  .hero-experiment .hero-tv-brand{
+    width:145%;
+    font-size:clamp(11px,3.8vw,19px);
+    letter-spacing:1px;
+  }
+}
