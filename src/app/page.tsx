@@ -70,8 +70,11 @@ export default function Home() {
               <a href="#work" className="round-link" aria-label="Переглянути проєкти"><ArrowDownRight size={25} /></a>
             </motion.div>
           </motion.div>
-          <motion.div className="hero-art hero-art-interactive hero-banner-frame" aria-label="Портфоліо Ігоря Улича — головний банер" animate={{ y: [0, -8, 0] }} transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}>
-            <Image src="/images/portfolio-hero.webp" alt="Головний візуальний банер портфоліо Ігоря Улича" fill priority sizes="(max-width: 650px) 92vw, (max-width: 900px) 46vw, 42vw" className="hero-banner-image" />
+          <motion.div className="hero-art hero-art-interactive hero-banner-frame" aria-label="Портфоліо Ігоря Улича — екран дизайнерського телевізора" animate={{ y: [0, -5, 0] }} transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}>
+            <div className="hero-tv-screen">
+              <Image src="/images/portfolio-hero.webp" alt="Головний візуальний банер портфоліо Ігоря Улича на екрані телевізора" fill priority sizes="(max-width: 650px) 92vw, (max-width: 900px) 46vw, 42vw" className="hero-banner-image" />
+            </div>
+            <span className="hero-tv-brand" aria-hidden="true">ULYCH <i /></span>
           </motion.div>
         </div>
         <div className="hero-underbar"><span>DESIGN × CODE × EXPERIENCE</span><span className="hero-scroll">SCROLL TO EXPLORE <ArrowDown size={12} /></span><span>AVAILABLE FOR SELECT PROJECTS <i /></span></div>
