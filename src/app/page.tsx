@@ -77,7 +77,7 @@ export default function Home() {
               <span className="hero-tv-water-ripple ripple-two" aria-hidden="true" />
               <span className="hero-tv-water-ripple ripple-three" aria-hidden="true" />
             </div>
-            <span className="hero-tv-brand" aria-label="I DESIGN. I CODE. I CREATE.">I DESIGN. I CODE. I <em>CREATE.</em></span>
+            <span className="hero-tv-brand" aria-label="Creative Developer Portfolio">Creative Developer Portfolio</span>
           </motion.div>
         </div>
         <div className="hero-underbar"><span>DESIGN × CODE × EXPERIENCE</span><span className="hero-scroll">SCROLL TO EXPLORE <ArrowDown size={12} /></span><span>AVAILABLE FOR SELECT PROJECTS <i /></span></div>
