@@ -73,6 +73,9 @@ export default function Home() {
           <motion.div className="hero-art hero-art-interactive hero-banner-frame" aria-label="Портфоліо Ігоря Улича — екран дизайнерського телевізора" animate={{ y: [0, -5, 0] }} transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}>
             <div className="hero-tv-screen">
               <Image src="/images/portfolio-hero.webp" alt="Головний візуальний банер портфоліо Ігоря Улича на екрані телевізора" fill priority sizes="(max-width: 650px) 92vw, (max-width: 900px) 46vw, 42vw" className="hero-banner-image" />
+              <span className="hero-tv-water-ripple ripple-one" aria-hidden="true" />
+              <span className="hero-tv-water-ripple ripple-two" aria-hidden="true" />
+              <span className="hero-tv-water-ripple ripple-three" aria-hidden="true" />
             </div>
             <span className="hero-tv-brand" aria-label="I DESIGN. I CODE. I CREATE.">I DESIGN. I CODE. I <em>CREATE.</em></span>
           </motion.div>
