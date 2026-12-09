@@ -74,7 +74,7 @@ export default function Home() {
             <div className="hero-tv-screen">
               <Image src="/images/portfolio-hero.webp" alt="Головний візуальний банер портфоліо Ігоря Улича на екрані телевізора" fill priority sizes="(max-width: 650px) 92vw, (max-width: 900px) 46vw, 42vw" className="hero-banner-image" />
             </div>
-            <span className="hero-tv-brand" aria-hidden="true">ULYCH <i /></span>
+            <span className="hero-tv-brand" aria-label="I DESIGN. I CODE. I CREATE.">I DESIGN. I CODE. I <em>CREATE.</em></span>
           </motion.div>
         </div>
         <div className="hero-underbar"><span>DESIGN × CODE × EXPERIENCE</span><span className="hero-scroll">SCROLL TO EXPLORE <ArrowDown size={12} /></span><span>AVAILABLE FOR SELECT PROJECTS <i /></span></div>
