@@ -616,15 +616,17 @@
   border-radius:50%;
   filter:blur(1px);
 }
+.hero-tv-water-ripple{
+  animation:tv-water-ripple 3.2s cubic-bezier(.12,.62,.28,1) infinite;
+}
+.hero-tv-water-ripple.ripple-two{animation-delay:1.06s}
+.hero-tv-water-ripple.ripple-three{animation-delay:2.12s}
+.hero-tv-screen .hero-banner-image{
+  transition:filter .6s ease;
+}
 @media(hover:hover) and (pointer:fine){
-  .hero-tv-screen:hover .hero-tv-water-ripple{
-    animation:tv-water-ripple 2.8s cubic-bezier(.12,.62,.28,1) infinite;
-  }
-  .hero-tv-screen:hover .ripple-two{animation-delay:.92s}
-  .hero-tv-screen:hover .ripple-three{animation-delay:1.84s}
   .hero-tv-screen:hover .hero-banner-image{
     filter:saturate(1.08) brightness(1.035);
-    transition:filter .6s ease;
   }
 }
 @keyframes tv-water-ripple{
