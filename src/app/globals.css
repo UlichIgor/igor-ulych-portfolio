@@ -444,8 +444,8 @@
 
 /* TV DISPLAY — elongated body, sharp corners and deeper concave glass */
 .hero-experiment .hero-banner-frame{
-  width:min(100%,560px);
-  height:410px;
+  width:min(100%,840px);
+  height:615px;
   padding:10px 10px 34px;
   border-radius:8px;
   background:linear-gradient(145deg,#89918a 0%,#414941 8%,#171d18 25%,#070a08 68%,#596259 100%);
@@ -505,10 +505,10 @@
 }
 .hero-tv-brand em{font-style:italic;color:#c7f36b}
 @media(max-width:900px){
-  .hero-experiment .hero-banner-frame{width:min(100%,500px);height:365px;padding:9px 9px 30px;border-radius:7px}
+  .hero-experiment .hero-banner-frame{width:min(100%,750px);height:548px;padding:9px 9px 30px;border-radius:7px}
   .hero-tv-brand{font-size:7px;letter-spacing:1.5px}
 }
 @media(max-width:650px){
-  .hero-experiment .hero-banner-frame{width:100%;height:clamp(245px,62vw,330px);padding:7px 7px 26px;border-radius:6px}
+  .hero-experiment .hero-banner-frame{width:100%;height:clamp(368px,93vw,495px);padding:7px 7px 26px;border-radius:6px}
   .hero-tv-brand{bottom:6px;font-size:6px;letter-spacing:1px}
 }
