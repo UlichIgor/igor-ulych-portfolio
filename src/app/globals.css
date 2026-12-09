@@ -471,3 +471,34 @@
   .hero-experiment .hero-banner-frame::after{inset:7px;border-radius:20px / 15px}
   .hero-banner-image{border-radius:20px / 15px}
 }
+
+
+/* Homepage banner — larger concave CRT television effect */
+.hero-experiment-grid{grid-template-columns:minmax(0,.95fr) minmax(0,1.15fr);gap:clamp(28px,4vw,64px)}
+.hero-experiment .hero-banner-frame{
+  width:100%;max-width:760px;height:450px;aspect-ratio:auto;justify-self:end;
+  padding:11px;border:1px solid rgba(199,243,107,.42);
+  border-radius:48px / 34px;
+  background:linear-gradient(145deg,#3a4035 0%,#11130f 38%,#252a22 72%,#090a09 100%);
+  box-shadow:0 38px 100px rgba(0,0,0,.52),0 0 0 6px rgba(255,255,255,.035),inset 0 2px 6px rgba(255,255,255,.18),inset 0 -7px 16px rgba(0,0,0,.85);
+  overflow:hidden;isolation:isolate;
+}
+.hero-experiment .hero-banner-frame::after{
+  content:"";position:absolute;inset:11px;z-index:2;pointer-events:none;
+  border-radius:39px / 27px;
+  background:radial-gradient(ellipse at center,transparent 35%,rgba(0,0,0,.12) 68%,rgba(0,0,0,.5) 100%),linear-gradient(135deg,rgba(255,255,255,.14),transparent 24%,transparent 76%,rgba(0,0,0,.28));
+  box-shadow:inset 0 0 80px rgba(0,0,0,.45),inset 0 0 120px rgba(0,0,0,.25),inset 0 0 4px 1px rgba(255,255,255,.24);
+}
+.hero-banner-image{object-fit:cover;object-position:center;border-radius:39px / 27px;transform:scale(1.045)}
+@media(max-width:900px){
+  .hero-experiment-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px}
+  .hero-experiment .hero-banner-frame{height:380px;max-width:100%;padding:8px;border-radius:34px / 26px}
+  .hero-experiment .hero-banner-frame::after{inset:8px;border-radius:27px / 20px}
+  .hero-banner-image{border-radius:27px / 20px}
+}
+@media(max-width:650px){
+  .hero-experiment-grid{grid-template-columns:minmax(0,1fr);gap:24px}
+  .hero-experiment .hero-banner-frame{width:100%;height:clamp(250px,68vw,340px);max-width:none;justify-self:stretch;padding:7px;border-radius:28px / 21px}
+  .hero-experiment .hero-banner-frame::after{inset:7px;border-radius:21px / 15px}
+  .hero-banner-image{border-radius:21px / 15px}
+}
