@@ -6,7 +6,7 @@ export default function FeastSushiCase() {
     atmosphereImage="/images/portfolio-delivery.webp" atmosphereAlt="Фонове зображення сторінки про Feast Sushi" atmosphereCaption="Атмосфера та стиль бренду"
     gallery={[
       {src:`${media}/poster2.webp`,alt:"Промоматеріал Feast Sushi",caption:"Візуальна комунікація бренду"},
-      {src:`${media}/grand-set-filadelfii.webp`,alt:"Сет ролів Філадельфія",caption:"Апетитна презентація меню"},
+      {src:"/images/poster1.webp",alt:"Постер Feast Sushi",caption:"Апетитна презентація меню"},
       
     ]}
     liveUrl="https://ulichigor.github.io/delivery/#/" repoUrl="https://github.com/UlichIgor/delivery"
