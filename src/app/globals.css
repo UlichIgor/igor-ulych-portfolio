@@ -661,3 +661,21 @@
     letter-spacing:1px;
   }
 }
+
+/* Hero manifesto — enlarged headline only; supporting copy and TV label stay unchanged */
+.hero-experiment .hero-manifesto {
+  font-size: clamp(88px, 11.6vw, 160px);
+}
+
+@media (max-width: 900px) {
+  .hero-experiment .hero-manifesto {
+    font-size: clamp(72px, 11vw, 118px);
+  }
+}
+
+@media (max-width: 650px) {
+  .hero-experiment .hero-manifesto {
+    font-size: clamp(62px, 15vw, 96px);
+  }
+}
+
