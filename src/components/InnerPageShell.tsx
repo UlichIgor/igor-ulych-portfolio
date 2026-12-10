@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowLeft, ArrowUpRight, Github, Instagram } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, Facebook, Github, Instagram, Send } from "lucide-react";
 import type { ReactNode } from "react";
 
 export default function InnerPageShell({ children }: { children: ReactNode }) {
@@ -24,6 +24,8 @@ export default function InnerPageShell({ children }: { children: ReactNode }) {
           <a href="mailto:ulichigor55@gmail.com">EMAIL <ArrowUpRight size={12}/></a>
           <a href="https://github.com/UlichIgor" target="_blank" rel="noreferrer"><Github size={13}/> GITHUB</a>
           <a href="https://www.instagram.com/" target="_blank" rel="noreferrer"><Instagram size={13}/> INSTAGRAM</a>
+          <a href="https://t.me/UlichIgor" target="_blank" rel="noreferrer"><Send size={13}/> TELEGRAM</a>
+          <a href="https://www.facebook.com/profile.php?id=61569802743578" target="_blank" rel="noreferrer"><Facebook size={13}/> FACEBOOK</a>
         </div>
       </footer>
     </main>
