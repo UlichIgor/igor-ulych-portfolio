@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { ArrowUpRight, Facebook, Github, Instagram, Mail, Send } from "lucide-react";
 import InnerPageShell from "@/components/InnerPageShell";
 
