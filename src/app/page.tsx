@@ -6,7 +6,7 @@ import Image from "next/image";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import {
   ArrowDown, ArrowDownRight, ArrowUpRight, Asterisk, Code2,
-  Dribbble, Figma, Github, Instagram, Layers3, MoveUpRight,
+  Dribbble, Facebook, Figma, Github, Instagram, Send, Layers3, MoveUpRight,
   Palette, Sparkles, WandSparkles, X,
 } from "lucide-react";
 
@@ -144,7 +144,7 @@ export default function Home() {
 
       <section className="contact-section" id="contact"><div className="wrap contact-inner"><Reveal><span className="eyebrow">05 / HAVE A GOOD ONE IN MIND?</span></Reveal><Reveal delay={.08}><h2>Створімо щось<br /><em>особливе.</em></h2></Reveal><Reveal delay={.16}><a className="contact-button" href="mailto:ulichigor55@gmail.com">Написати мені <ArrowUpRight size={20} /></a></Reveal><Reveal delay={.22}><p>Відкритий до цікавих проєктів та співпраці.</p></Reveal><Reveal delay={.28}><div className="contact-orbit">LET&apos;S MAKE IT MATTER <Sparkles size={17} /></div></Reveal></div></section>
 
-      <footer className="site-footer wrap"><Reveal><Link className="wordmark" href="/">IGOR ULYCH<span>®</span></Link></Reveal><Reveal delay={.08}><span>© 2026 · INDEPENDENT BY DESIGN</span></Reveal><Reveal delay={.14}><div><a href="mailto:ulichigor55@gmail.com">EMAIL <ArrowUpRight size={12} /></a><a href="https://github.com/UlichIgor" target="_blank" rel="noreferrer"><Github size={13} /> GITHUB</a><a href="https://www.instagram.com/" target="_blank" rel="noreferrer"><Instagram size={13} /> INSTAGRAM</a><a href="https://www.figma.com/" target="_blank" rel="noreferrer"><Figma size={13} /> FIGMA</a><a href="https://dribbble.com/" target="_blank" rel="noreferrer"><Dribbble size={13} /> DRIBBBLE</a></div></Reveal></footer>
+      <footer className="site-footer wrap"><Reveal><Link className="wordmark" href="/">IGOR ULYCH<span>®</span></Link></Reveal><Reveal delay={.08}><span>© 2026 · INDEPENDENT BY DESIGN</span></Reveal><Reveal delay={.14}><div><a href="mailto:ulichigor55@gmail.com">EMAIL <ArrowUpRight size={12} /></a><a href="https://github.com/UlichIgor" target="_blank" rel="noreferrer"><Github size={13} /> GITHUB</a><a href="https://www.instagram.com/" target="_blank" rel="noreferrer"><Instagram size={13} /> INSTAGRAM</a><a href="https://t.me/UlichIgor" target="_blank" rel="noreferrer"><Send size={13} /> TELEGRAM</a><a href="https://www.facebook.com/profile.php?id=61569802743578" target="_blank" rel="noreferrer"><Facebook size={13} /> FACEBOOK</a><a href="https://www.figma.com/" target="_blank" rel="noreferrer"><Figma size={13} /> FIGMA</a><a href="https://dribbble.com/" target="_blank" rel="noreferrer"><Dribbble size={13} /> DRIBBBLE</a></div></Reveal></footer>
     </main>
   );
 }
